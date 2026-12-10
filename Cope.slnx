@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Cope.Analysis/Cope.Analysis.csproj" />
+    <Project Path="src/Cope.Api/Cope.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Cope.Analysis.Tests/Cope.Analysis.Tests.csproj" />
+  </Folder>
+</Solution>

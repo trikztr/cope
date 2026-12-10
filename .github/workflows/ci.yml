@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+          cache: true
+          cache-dependency-path: |
+            global.json
+            **/*.csproj
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: src/Cope.Web/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: src/Cope.Web
+        run: npm ci
+
+      - name: Build frontend
+        working-directory: src/Cope.Web
+        run: npm run build
+
+      - name: Restore .NET
+        run: dotnet restore Cope.slnx
+
+      - name: Build .NET
+        run: dotnet build Cope.slnx --configuration Release --no-restore
+
+      - name: Run tests
+        run: dotnet test Cope.slnx --configuration Release --no-build --verbosity normal

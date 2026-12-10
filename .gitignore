@@ -1,0 +1,18 @@
+# Build output
+**/bin/
+**/obj/
+**/TestResults/
+
+# Node
+**/node_modules/
+**/dist/
+
+# Generated SPA bundle served by the API
+src/Cope.Api/wwwroot/
+
+# Local scratch files
+.tmp/
+*.log
+.vs/
+*.user
+*.suo

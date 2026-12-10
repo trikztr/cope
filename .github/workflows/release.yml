@@ -1,0 +1,63 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+          cache: true
+          cache-dependency-path: |
+            global.json
+            **/*.csproj
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: src/Cope.Web/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: src/Cope.Web
+        run: npm ci
+
+      - name: Build frontend
+        working-directory: src/Cope.Web
+        run: npm run build
+
+      - name: Restore .NET
+        run: dotnet restore Cope.slnx
+
+      - name: Publish Windows build
+        run: >
+          dotnet publish src/Cope.Api/Cope.Api.csproj
+          --configuration Release
+          --runtime win-x64
+          --self-contained true
+          -p:PublishSingleFile=false
+          --output dist/cope
+
+      - name: Package release
+        shell: pwsh
+        run: Compress-Archive -Path dist/cope/* -DestinationPath cope-win-x64.zip -Force
+
+      - name: Upload release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          files: cope-win-x64.zip
+          generate_release_notes: true
