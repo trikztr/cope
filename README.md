@@ -220,6 +220,11 @@ For scripted single-file uploads, the older raw-body form is still supported:
 Uploads are written to a per-request temp directory, parsed, and deleted. There
 is no persistence layer by design. The API binds to localhost only.
 
+## Inspiration
+
+COPE was inspired by the CS2 demo analysis program shown in HOUNGOUNGAGNE's
+video [*Everyone said CS:GO was better, so I checked*](https://www.youtube.com/watch?v=lOjRrB1JeLc).
+
 ## License
 
 COPE is source-available under the **PolyForm Noncommercial License 1.0.0**.
