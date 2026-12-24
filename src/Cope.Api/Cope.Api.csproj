@@ -19,7 +19,7 @@
 
   <ItemGroup>
     <PackageReference Include="SharpCompress" Version="1.0.0" />
-    <PackageReference Include="SharpSevenZip" Version="2.0.130" />
+    <PackageReference Include="SharpSevenZip" Version="2.0.137" />
     <PackageReference Include="ZstdSharp.Port" Version="0.9.1" />
   </ItemGroup>
 </Project>
